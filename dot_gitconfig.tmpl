@@ -1,6 +1,6 @@
 [user]
   useConfigOnly = true
-  signingkey = {{ .gpgkey }}
+  signingkey = {{ .sshSigningKey }}
   email = amutake.s@gmail.com
   name = amutake
 [color]
@@ -9,6 +9,8 @@
   quotepath = false
   editor = vim
   pager = delta # https://github.com/dandavison/delta
+[gpg]
+  format = ssh
 [commit]
   gpgsign = true
 [init]

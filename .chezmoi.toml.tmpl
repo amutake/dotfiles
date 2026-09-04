@@ -1,17 +1,13 @@
-{{- $gpgkey := promptStringOnce .  "gpgkey" "GPG key" -}}
-{{- $profile := default "full" (getenv "DOTFILES_PROFILE") -}}
+{{- $sshSigningKey := default "~/.ssh/id_ed25519.pub" (promptStringOnce . "sshSigningKey" "SSH signing public key path, empty for ~/.ssh/id_ed25519.pub") -}}
+{{- $profile := "full" -}}
 {{- if eq .chezmoi.os "linux" -}}
-{{- if and (not (getenv "DOTFILES_PROFILE")) stdinIsATTY -}}
 {{- $profile = default "minimal" (promptStringOnce . "profile" "profile for linux (minimal|full), empty for minimal") -}}
-{{- else -}}
-{{- $profile = default "minimal" (getenv "DOTFILES_PROFILE") -}}
-{{- end -}}
 {{- end -}}
 
 [diff]
     pager = "delta"
 [data]
-    gpgkey = {{ $gpgkey | quote }}
+    sshSigningKey = {{ $sshSigningKey | quote }}
     profile = {{ $profile | quote }}
 {{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") }}
     brewbin = "/opt/homebrew/bin"
