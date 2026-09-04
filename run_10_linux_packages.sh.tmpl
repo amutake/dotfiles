@@ -1,0 +1,17 @@
+#!/bin/bash
+{{ if eq .chezmoi.os "linux" -}}
+# install the system packages that mise cannot provide (shell/tmux need to be compiled or packaged)
+if command -v apt-get > /dev/null 2>&1; then
+  pkgs=""
+  command -v zsh  > /dev/null 2>&1 || pkgs="$pkgs zsh"
+  command -v tmux > /dev/null 2>&1 || pkgs="$pkgs tmux"
+  command -v git  > /dev/null 2>&1 || pkgs="$pkgs git"
+  command -v curl > /dev/null 2>&1 || pkgs="$pkgs curl ca-certificates"
+  if [ -n "$pkgs" ]; then
+    echo "installing system packages:$pkgs"
+    sudo apt-get update
+    # shellcheck disable=SC2086
+    sudo apt-get install -y $pkgs
+  fi
+fi
+{{- end -}}

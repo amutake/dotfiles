@@ -1,5 +1,11 @@
+{{ if ne .chezmoi.os "linux" -}}
 # Homebrew initialization
 eval "$({{ .brewbin }}/brew shellenv)"
+{{ end -}}
+
+# load init files
+ZSH_INITS=$HOME/.zsh/inits
+source $ZSH_INITS/lang.zsh # activate mise before using tools below
 
 # PREREQUISITE
 # ------------
@@ -7,7 +13,7 @@ eval "$({{ .brewbin }}/brew shellenv)"
 # - install [sheldon](https://github.com/rossmacarthur/sheldon)
 # - install [starship](https://starship.rs/)
 
-eval "$(sheldon source)"
+command -v sheldon > /dev/null && eval "$(sheldon source)"
 
 # completion
 # ----------
@@ -37,7 +43,7 @@ colors
 # ------
 #
 # using [starship](https://starship.rs/)
-eval "$(starship init zsh)"
+command -v starship > /dev/null && eval "$(starship init zsh)"
 
 # key binding
 # -----------
@@ -80,10 +86,6 @@ alias v="vim"
 alias vi="vim"
 alias la="ls -la"
 
-# load init files
-ZSH_INITS=$HOME/.zsh/inits
-
-source $ZSH_INITS/lang.zsh
 source $ZSH_INITS/functions.zsh
 source $ZSH_INITS/os_switch.zsh
 source $ZSH_INITS/host_switch.zsh

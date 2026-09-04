@@ -46,8 +46,13 @@ key = "Slash"
 mods = "Control"
 
 [terminal.shell]
+{{ if eq .chezmoi.os "linux" -}}
+args = ["--login", "-c", "tmux attach || tmux -u"]
+program = "/usr/bin/zsh"
+{{ else -}}
 args = ["--login", "-c", "{{ .brewbin }}/tmux attach || {{ .brewbin }}/tmux -u"]
 program = "{{ .brewbin }}/zsh"
+{{ end -}}
 
 [window]
 decorations = "buttonless"

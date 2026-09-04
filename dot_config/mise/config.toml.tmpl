@@ -1,0 +1,14 @@
+# managed by chezmoi. run `mise install` (chezmoi apply does it on linux)
+[tools]
+fd = "latest"
+fzf = "latest"
+zoxide = "latest"
+starship = "latest"
+"github:dandavison/delta" = "latest"
+"github:rossmacarthur/sheldon" = "latest"
+{{ if eq .profile "full" }}
+bat = "latest"
+dust = "latest"
+ripgrep = "latest"
+"github:jqlang/jq" = "latest"
+{{ end }}

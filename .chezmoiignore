@@ -1,4 +1,11 @@
 README.md
 
-/setup
-/scripts
+setup
+scripts
+
+{{ if eq .chezmoi.os "darwin" -}}
+.config/mise
+{{ end -}}
+{{ if and (eq .chezmoi.os "linux") (ne .profile "full") -}}
+.config/alacritty
+{{ end -}}
