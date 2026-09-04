@@ -1,5 +1,6 @@
 # tmux (create or attach session)
-if [ -z "$TMUX" ] && type tmux >/dev/null; then
+# Skip on SSH login so remote shells stay outside tmux.
+if [ -z "$TMUX" ] && [ -z "$SSH_CONNECTION" ] && type tmux >/dev/null; then
   if tmux has-session; then
     if type peco >/dev/null; then
       # local name=$(tmux ls | gsed '$a\new-session: create new session' | peco --prompt "TMUX-SESSION>" | awk -F':' '{print $1}')
