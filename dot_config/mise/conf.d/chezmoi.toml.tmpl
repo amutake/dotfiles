@@ -1,14 +1,13 @@
 # managed by chezmoi. run `mise install` (chezmoi apply does it on linux)
+# for manual additions, use ~/.config/mise/config.toml (mise merges all files)
 [tools]
 fd = "latest"
 fzf = "latest"
 zoxide = "latest"
 starship = "latest"
-"github:dandavison/delta" = "latest"
-"github:rossmacarthur/sheldon" = "latest"
-{{ if eq .profile "full" }}
+delta = "latest"
+sheldon = "latest"
 bat = "latest"
 dust = "latest"
 ripgrep = "latest"
-"github:jqlang/jq" = "latest"
-{{ end }}
+jq = "latest"

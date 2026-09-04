@@ -1,6 +1,7 @@
 #!/bin/bash
 {{ if eq .chezmoi.os "linux" -}}
-# install mise itself, then the tools declared in ~/.config/mise/config.toml
+# install mise itself, then the tools declared in ~/.config/mise
+# (conf.d/chezmoi.toml managed here + config.toml for manual additions)
 mise="$HOME/.local/bin/mise"
 if [ ! -x "$mise" ]; then
   curl -fsSL https://mise.run | sh
