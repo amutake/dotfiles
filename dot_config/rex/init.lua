@@ -1,0 +1,26 @@
+-- Rex config migrated from tmux (~/.tmux.conf) and Alacritty (~/.config/alacritty/alacritty.toml).
+
+-- tmux (prefix ctrl+t)
+rex.bind("ctrl+t>ctrl+t", "pane.send_key", { key = "ctrl+t" })
+rex.bind("ctrl+t>0", "pane.close")
+rex.bind("ctrl+t>-", "pane.split", { direction = "down" })
+rex.bind("ctrl+t>shift+\\", "pane.split", { direction = "right" })
+rex.bind("ctrl+t>h", "pane.focus", { direction = "left" })
+rex.bind("ctrl+t>l", "pane.focus", { direction = "right" })
+rex.bind("ctrl+t>j", "pane.focus", { direction = "down" })
+rex.bind("ctrl+t>k", "pane.focus", { direction = "up" })
+rex.bind("ctrl+t>ctrl+h", "pane.resize", { amount = 16, direction = "left" })
+rex.bind("ctrl+t>ctrl+l", "pane.resize", { amount = 16, direction = "right" })
+rex.bind("ctrl+t>ctrl+j", "pane.resize", { amount = 8, direction = "down" })
+rex.bind("ctrl+t>ctrl+k", "pane.resize", { amount = 8, direction = "up" })
+rex.bind("ctrl+t>shift+h", "pane.resize", { amount = 4, direction = "left" })
+rex.bind("ctrl+t>shift+l", "pane.resize", { amount = 4, direction = "right" })
+rex.bind("ctrl+t>shift+j", "pane.resize", { amount = 2, direction = "down" })
+rex.bind("ctrl+t>shift+k", "pane.resize", { amount = 2, direction = "up" })
+rex.bind("ctrl+t>a", "session.switch")
+rex.bind("ctrl+t>p", "client.tab.previous")
+rex.bind("ctrl+t>n", "client.tab.next")
+rex.bind("ctrl+t>c", "client.tab.new")
+
+-- Alacritty
+rex.bind("ctrl+/", "pane.send_key", { key = "ctrl+/" })
